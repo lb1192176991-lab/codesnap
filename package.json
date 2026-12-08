@@ -51,6 +51,7 @@
   "scripts": {
     "lint": "node scripts/lint.js",
     "test": "node scripts/test.js",
+    "typecheck": "tsc -p tsconfig.types.json",
     "browser-smoke": "node scripts/browser-smoke.js",
     "build": "node scripts/build.js",
     "build:firefox": "node scripts/build-firefox.js",
@@ -66,6 +67,7 @@
     "react": "19.1.1",
     "react-dom": "19.1.1",
     "react-hook-form": "^7.62.0",
-    "react-otp-input": "^3.1.1"
+    "react-otp-input": "^3.1.1",
+    "typescript": "^7.0.2"
   }
 }

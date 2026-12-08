@@ -137,6 +137,9 @@ export declare function matchAllTotpHintsForSite(hints: Array<Record<string, unk
 export declare function matchTotpHintForSite(hints: Array<Record<string, unknown>>, origin: string, siteContext?: Record<string, unknown>): Record<string, unknown> | null;
 export declare function buildOtpAuthUri(entry: TotpEntry): string;
 
+/** Unwrap a known email redirector URL into its real https target, or null. */
+export declare function unwrapLink(rawUrl: string): string | null;
+
 export declare function extractVerification(
   input: string | EmailMessage,
   options?: { origin?: string; siteId?: string; now?: number }

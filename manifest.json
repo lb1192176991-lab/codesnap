@@ -63,6 +63,7 @@
       ],
       "js": [
         "src/fields.js",
+        "src/unwrap-link.js",
         "src/webmail.js",
         "src/content.js"
       ],

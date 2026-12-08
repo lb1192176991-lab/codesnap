@@ -7,7 +7,8 @@ import {
   extractCodes,
   checkPhishingRisk,
   parseTotpInput,
-  generateTotpCode
+  generateTotpCode,
+  unwrapLink
 } from '../lib/index.js';
 
 const cliPath = fileURLToPath(new URL('../bin/codesnap-otp.js', import.meta.url));
@@ -71,4 +72,31 @@ test('codesnap-otp CLI extracts codes, generates TOTP, and checks phishing risk'
   });
   assert.equal(safe.status, 0, safe.stderr);
   assert.equal(JSON.parse(safe.stdout).suspicious, false);
+});
+
+test('lib/index.js unwrapLink resolves redirectors and rejects unsafe targets', () => {
+  assert.equal(
+    unwrapLink('https://www.google.com/url?q=https%3A%2F%2Fexample.com%2Fverify%3Ftoken%3Dabc'),
+    'https://example.com/verify?token=abc'
+  );
+  assert.equal(
+    unwrapLink('https://google.com/url?url=https%3A%2F%2Fexample.com%2Fverify'),
+    'https://example.com/verify'
+  );
+  assert.equal(
+    unwrapLink('https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Flinear.app%2Fverify&data=05'),
+    'https://linear.app/verify'
+  );
+  assert.equal(
+    unwrapLink('https://mail.yahoo.com/d/folders/1?redirectUrl=https%3A%2F%2Fexample.com%2Fyahoo-target'),
+    'https://example.com/yahoo-target'
+  );
+  assert.equal(
+    unwrapLink('https://deref-gmx.com/mail/client/link?url=https%3A%2F%2Fexample.com%2Fgmx-target'),
+    'https://example.com/gmx-target'
+  );
+  assert.equal(unwrapLink('https://example.com/plain'), 'https://example.com/plain');
+  assert.equal(unwrapLink('https://www.google.com/url?q=http%3A%2F%2Finsecure.example.com%2F'), null);
+  assert.equal(unwrapLink('javascript:alert(1)'), null);
+  assert.equal(unwrapLink('not a url'), null);
 });

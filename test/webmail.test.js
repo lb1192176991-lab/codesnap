@@ -4,9 +4,11 @@ import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 
 const webmailSource = readFileSync(new URL('../src/webmail.js', import.meta.url), 'utf8');
+const unwrapLinkSource = readFileSync(new URL('../src/unwrap-link.js', import.meta.url), 'utf8');
 
 function loadWebmail(html, url) {
   const dom = new JSDOM(html, { url, runScripts: 'outside-only' });
+  dom.window.eval(unwrapLinkSource); // shared unwrapLink module loads first, as in the manifest
   dom.window.eval(webmailSource);
   return { dom, api: dom.window.CodeSnapWebmail };
 }

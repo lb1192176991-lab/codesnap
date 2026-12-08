@@ -142,24 +142,7 @@ globalThis.CodeSnapWebmail = (() => {
   }
 
   function unwrapLink(rawUrl) {
-    let parsed;
-    try { parsed = new URL(rawUrl); } catch { return null; }
-    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null;
-    const host = parsed.hostname.toLowerCase();
-    let candidate = rawUrl;
-    if ((host === 'www.google.com' || host === 'google.com') && parsed.pathname === '/url') {
-      candidate = parsed.searchParams.get('q') || parsed.searchParams.get('url') || rawUrl;
-    } else if (host.endsWith('.safelinks.protection.outlook.com')) {
-      candidate = parsed.searchParams.get('url') || rawUrl;
-    } else if (host.endsWith('mail.yahoo.com') || host.endsWith('deref-gmx.com') || host.endsWith('deref-mail.com')) {
-      candidate = parsed.searchParams.get('redirectUrl') || parsed.searchParams.get('url') || parsed.searchParams.get('u') || rawUrl;
-    }
-    try {
-      const resolved = new URL(candidate);
-      return resolved.protocol === 'https:' ? resolved.href : null;
-    } catch {
-      return null;
-    }
+    return globalThis.CodeSnapUnwrapLink.unwrapLink(rawUrl);
   }
 
   const localizedMonths = {
